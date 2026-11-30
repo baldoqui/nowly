@@ -3,7 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { i18n } from './utils/i18n.js';
-import { articlePage, indexPage } from './utils/site.js';
+import { listStories } from './utils/articles.js';
+import { articlePage, indexPage, storyPage } from './utils/site.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,6 +42,20 @@ for (const name of ['about', 'contact', 'privacy']) {
   });
 }
 
+app.get('/:lang/:section/:slug', async (req, res) => {
+  const lang = toLang(req.params.lang);
+  const story = req.params.section === i18n[lang].story_path
+    ? (await listStories(lang)).find((item) => item.slug === req.params.slug)
+    : undefined;
+
+  if (!story) {
+    res.status(404).send('Not found');
+    return;
+  }
+
+  res.render('pages/story', storyPage(lang, story, (await indexPage(lang)).articles));
+});
+
 app.get('/:lang/:slug', async (req, res) => {
   const lang = toLang(req.params.lang);
   const page = await indexPage(lang);
@@ -51,7 +66,7 @@ app.get('/:lang/:slug', async (req, res) => {
     return;
   }
 
-  res.render('pages/article', articlePage(lang, article));
+  res.render('pages/article', articlePage(lang, article, page.articles, await listStories(lang)));
 });
 
 app.listen(port, () => {

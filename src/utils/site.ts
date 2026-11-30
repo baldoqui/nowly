@@ -1,5 +1,5 @@
 import { i18n } from './i18n.js';
-import { type Article, listArticles } from './articles.js';
+import { type Article, type LedgerFact, listArticles, type Story } from './articles.js';
 
 type Lang = keyof typeof i18n;
 
@@ -87,14 +87,82 @@ export async function indexPage(lang: Lang, page = 1) {
   };
 }
 
-export function articlePage(lang: Lang, article: Article) {
+const RELATED = 3;
+
+export function storyPath(lang: Lang, story: Pick<Story, 'slug'>) {
+  return `/${lang}/${i18n[lang].story_path}/${story.slug}`;
+}
+
+// The article's neighbours in its story, its story, and similar articles of
+// other stories (the ones it lists and the ones listing it).
+export function articlePage(lang: Lang, article: Article, articles: Article[], stories: Story[]) {
+  const story = stories.find((item) => item.id === article.storyId) ?? null;
+  const inStory = article.storyId
+    ? articles
+        .filter((item) => item.storyId === article.storyId)
+        .sort((a, b) => a.publishedAt.getTime() - b.publishedAt.getTime() || (a.id < b.id ? -1 : 1))
+    : [];
+  const position = inStory.findIndex((item) => item.id === article.id);
+  const byId = new Map(articles.map((item) => [item.id, item]));
+  const relatedIds = [
+    ...(article.related ?? []),
+    ...articles.filter((item) => item.related?.includes(article.id)).map((item) => item.id),
+  ];
+  const related = [...new Set(relatedIds)]
+    .flatMap((id) => (byId.get(id) ? [byId.get(id) as Article] : []))
+    .filter((item) => !article.storyId || item.storyId !== article.storyId)
+    .slice(0, RELATED);
+
   return {
     ...i18n[lang],
     ...helpers(lang),
     lang,
     i18n,
     article,
+    story,
+    storyPath: story ? storyPath(lang, story) : null,
+    next: position >= 0 ? inStory[position + 1] ?? null : null,
+    previous: position > 0 ? inStory[position - 1] ?? null : null,
+    related,
     title: `${article.title} · nowly`,
     description: article.lead,
+  };
+}
+
+// "Subject (what is counted): value"; the aspect says what a number or situation is about.
+const factLine = (fact: LedgerFact) => {
+  const subject = fact.aspect ? `${fact.subject} (${fact.aspect})` : fact.subject;
+  return subject ? `${subject}: ${fact.value}` : fact.value;
+};
+
+// A story's page: what is known now, its timeline, what changed, who is
+// involved, where outlets disagree and who reported first.
+export function storyPage(lang: Lang, story: Story, articles: Article[]) {
+  const strings = i18n[lang];
+  const facts = new Map(story.ledger.facts.map((fact) => [fact.id, fact]));
+  const timeline = story.ledger.timeline
+    .map((entry) => ({
+      at: new Date(entry.at),
+      kind: entry.kind,
+      outlets: entry.outlets,
+      facts: entry.facts.flatMap((id) => (facts.get(id) ? [facts.get(id) as LedgerFact] : [])),
+    }))
+    .filter((entry) => entry.facts.length > 0);
+
+  return {
+    ...strings,
+    ...helpers(lang),
+    lang,
+    i18n,
+    story,
+    articles: articles
+      .filter((item) => item.storyId === story.id)
+      .sort((a, b) => a.publishedAt.getTime() - b.publishedAt.getTime()),
+    entries: timeline,
+    factLine,
+    relationName: (relation: string) => strings.relations[relation] ?? relation,
+    current: story.ledger.facts.filter((fact) => fact.current),
+    title: `${story.title} · nowly`,
+    description: story.summary,
   };
 }

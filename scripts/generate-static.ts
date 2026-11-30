@@ -3,8 +3,8 @@ import * as path from 'path';
 import { fileURLToPath } from 'url';
 import * as fs from 'node:fs/promises';
 import { i18n } from '../src/utils/i18n.js';
-import { closeDatabase } from '../src/utils/articles.js';
-import { articlePage, indexPage } from '../src/utils/site.js';
+import { closeDatabase, listStories } from '../src/utils/articles.js';
+import { articlePage, indexPage, storyPage, storyPath } from '../src/utils/site.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -43,13 +43,21 @@ async function generateStaticPages() {
       urls.push(`/${lang}/${name}`);
     }
 
+    const stories = await listStories(lang);
+
     // GitHub Pages serves /en/<slug> from en/<slug>.html.
     for (const article of page.articles) {
-      await render('article', articlePage(lang, article), `${lang}/${article.slug}.html`);
+      await render('article', articlePage(lang, article, page.articles, stories), `${lang}/${article.slug}.html`);
       urls.push(`/${lang}/${encodeURIComponent(article.slug)}`);
     }
 
-    console.log(`Generated ${page.articles.length} articles for ${lang}`);
+    for (const story of stories) {
+      const path = storyPath(lang, story);
+      await render('story', storyPage(lang, story, page.articles), `${path.slice(1)}.html`);
+      urls.push(`/${lang}/${i18n[lang].story_path}/${encodeURIComponent(story.slug)}`);
+    }
+
+    console.log(`Generated ${page.articles.length} articles and ${stories.length} stories for ${lang}`);
   }
 
   await fs.writeFile(

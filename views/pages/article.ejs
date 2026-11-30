@@ -21,6 +21,13 @@
         <% if (index === Math.min(1, text.length - 1)) { %><%- include('../partials/ad-in-article'); %><% } %>
       <% }) %>
 
+      <% (article.updates || []).forEach((update) => { %>
+        <section class="update">
+          <p class="update-time"><%= updated_at(dateTime(new Date(update.at))) %></p>
+          <p><%= update.text %></p>
+        </section>
+      <% }) %>
+
       <% if (!article.sources) { %>
         <p class="article-meta"><%= sources_missing %></p>
       <% } else if (article.sources.length > 0) { %>
@@ -34,6 +41,37 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
                 </a>
               </li>
+            <% }) %>
+          </ul>
+        </section>
+      <% } %>
+
+      <% if (next || previous || story) { %>
+        <nav class="story-links" aria-label="<%= follow_story %>">
+          <% if (next) { %>
+            <a class="story-next" href="/<%= lang %>/<%= next.slug %>">
+              <small><%= followup %> · <%= dateTime(next.publishedAt) %></small>
+              <strong><%= next.title %></strong>
+            </a>
+          <% } %>
+          <% if (previous) { %>
+            <a class="story-prev" href="/<%= lang %>/<%= previous.slug %>">
+              <small><%= before %> · <%= dateTime(previous.publishedAt) %></small>
+              <span><%= previous.title %></span>
+            </a>
+          <% } %>
+          <% if (story) { %>
+            <a class="story-page-link" href="<%= storyPath %>"><%= follow_story %>: <%= story.title %> →</a>
+          <% } %>
+        </nav>
+      <% } %>
+
+      <% if (related.length > 0) { %>
+        <section class="related">
+          <h2><%= i18n[lang].related %></h2>
+          <ul>
+            <% related.forEach((item) => { %>
+              <li><a href="/<%= lang %>/<%= item.slug %>"><%= item.title %></a></li>
             <% }) %>
           </ul>
         </section>
