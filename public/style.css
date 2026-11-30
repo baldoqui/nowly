@@ -443,3 +443,135 @@ a:hover {
 .ad {
   margin: 0.5rem 0;
 }
+
+/* Stories */
+
+.update {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+}
+
+.update .update-time {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin: 0 0 0.25rem;
+}
+
+.story-links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.story-links a {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.story-links small {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.story-next {
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+}
+
+.story-next small {
+  color: var(--accent-text);
+}
+
+.story-prev {
+  border: 1px solid var(--line);
+}
+
+.story-links .story-page-link {
+  padding: 0;
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.related h2,
+.story-page h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--fg);
+  margin: 2rem 0 0.75rem;
+}
+
+.related ul,
+.changes,
+.timeline,
+.timeline ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.related li,
+.changes li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.related a {
+  color: var(--fg);
+}
+
+.timeline {
+  border-left: 2px solid var(--surface-line);
+  margin-left: 0.4rem;
+}
+
+.timeline-entry {
+  position: relative;
+  padding: 0 0 1.25rem 1.25rem;
+}
+
+.timeline-entry::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--muted);
+}
+
+.timeline-entry--mark::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.timeline-time {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 0.35rem;
+}
+
+.timeline-entry li {
+  margin: 0.25rem 0;
+}
+
+.fact-sources,
+.fact-disputed {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.fact-disputed {
+  color: var(--accent-text);
+}

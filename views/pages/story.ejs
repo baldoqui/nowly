@@ -1,0 +1,100 @@
+<%- include('../partials/header', { i18n: i18n, lang: lang }); %>
+
+  <main id="content" class="container container--narrow">
+    <a href="/<%= lang %>/" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <%= back_to_all %>
+    </a>
+
+    <article class="article story-page" lang="<%= story.locale %>">
+      <% if (story.category && i18n[lang].categories[story.category]) { %>
+        <p class="kicker"><span class="kicker-category"><%= i18n[lang].categories[story.category] %></span></p>
+      <% } %>
+      <h1 class="article-title"><%= story.title %></h1>
+      <p class="article-meta"><%= dateTime(story.firstSeenAt) %> – <%= dateTime(story.lastSeenAt) %> · <%= facts_count(story.ledger.facts.length) %></p>
+
+      <% if (story.summary) { %>
+        <section>
+          <h2><%= what_we_know %></h2>
+          <p class="article-lead"><%= story.summary %></p>
+        </section>
+      <% } %>
+
+      <% if (entries.length > 0) { %>
+        <section>
+          <h2><%= timeline %></h2>
+          <ol class="timeline">
+            <% entries.forEach((entry) => { %>
+              <li class="timeline-entry<%= entry.kind === 'major' || entry.kind === 'birth' ? ' timeline-entry--mark' : '' %>">
+                <p class="timeline-time"><%= dateTime(entry.at) %></p>
+                <ul>
+                  <% entry.facts.forEach((fact) => { %>
+                    <li>
+                      <%= factLine(fact) %>
+                      <span class="fact-sources"><%= according_to(fact.sources.join(', ')) %></span>
+                      <% if (fact.contradictedBy.length > 0) { %><span class="fact-disputed">≠ <%= fact.contradictedBy.join(', ') %></span><% } %>
+                    </li>
+                  <% }) %>
+                </ul>
+              </li>
+            <% }) %>
+          </ol>
+        </section>
+      <% } %>
+
+      <% if (story.ledger.changes.length > 0) { %>
+        <section>
+          <h2><%= what_changed %></h2>
+          <ul class="changes">
+            <% story.ledger.changes.forEach((change) => { %>
+              <li>
+                <strong><%= change.subject %></strong> · <%= relationName(change.relation) %><% if (change.aspect) { %> (<%= change.aspect %>)<% } %>:
+                <%= change.from %> → <%= change.to %>
+                <span class="fact-sources"><%= dateTime(new Date(change.at)) %> · <%= according_to(change.sources.join(', ')) %></span>
+              </li>
+            <% }) %>
+          </ul>
+        </section>
+      <% } %>
+
+      <% if (story.ledger.contradictions.length > 0) { %>
+        <section>
+          <h2><%= disagreements %></h2>
+          <ul class="changes">
+            <% story.ledger.contradictions.forEach((item) => { %>
+              <li>
+                <strong><%= item.subject %></strong> · <%= relationName(item.relation) %><% if (item.aspect) { %> (<%= item.aspect %>)<% } %>:
+                <%= item.values.map((v) => `${v.value} (${v.sources.join(', ')})`).join(' / ') %>
+              </li>
+            <% }) %>
+          </ul>
+        </section>
+      <% } %>
+
+      <% if (story.ledger.people.length > 0) { %>
+        <section>
+          <h2><%= people %></h2>
+          <p><%= story.ledger.people.slice(0, 15).map((person) => person.name).join(' · ') %></p>
+        </section>
+      <% } %>
+
+      <section>
+        <h2><%= coverage %></h2>
+        <p><%= coverage_text(story.ledger.coverage.reports, story.ledger.coverage.outlets) %>
+          <% if (story.ledger.coverage.firstOutlets.length > 0) { %><%= first_reported %>: <%= story.ledger.coverage.firstOutlets.join(', ') %>.<% } %></p>
+      </section>
+
+      <% if (articles.length > 0) { %>
+        <section class="related">
+          <h2><%= story_articles %></h2>
+          <ul>
+            <% articles.forEach((item) => { %>
+              <li><a href="/<%= lang %>/<%= item.slug %>"><%= dateTime(item.publishedAt) %> · <%= item.title %></a></li>
+            <% }) %>
+          </ul>
+        </section>
+      <% } %>
+    </article>
+  </main>
+
+<%- include('../partials/footer'); %>
