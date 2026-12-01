@@ -13,6 +13,13 @@
   --pill: #f4f4f5;
   --pill-active: #ffffff;
   --pill-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --turn-escalation: #c2410c;
+  --turn-decision: #2457f5;
+  --turn-position: #a16207;
+  --turn-legal: #15803d;
+  --turn-outcome: #7c3aed;
+  --turn-agreement: #0e7490;
+  --turn-bar: #dbe2f7;
   --font-display: "Inter Tight", Inter, system-ui, sans-serif;
   --font-body: Inter, system-ui, sans-serif;
 }
@@ -31,6 +38,13 @@
   --pill: #17181c;
   --pill-active: #2a2c33;
   --pill-shadow: none;
+  --turn-escalation: #fb923c;
+  --turn-decision: #8ea6ff;
+  --turn-position: #facc15;
+  --turn-legal: #4ade80;
+  --turn-outcome: #c4b5fd;
+  --turn-agreement: #67e8f9;
+  --turn-bar: #2a3256;
 }
 
 * {
@@ -511,8 +525,7 @@ a:hover {
 
 .related ul,
 .changes,
-.timeline,
-.timeline ul {
+.turns-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -528,43 +541,6 @@ a:hover {
   color: var(--fg);
 }
 
-.timeline {
-  border-left: 2px solid var(--surface-line);
-  margin-left: 0.4rem;
-}
-
-.timeline-entry {
-  position: relative;
-  padding: 0 0 1.25rem 1.25rem;
-}
-
-.timeline-entry::before {
-  content: "";
-  position: absolute;
-  left: -7px;
-  top: 0.35rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--muted);
-}
-
-.timeline-entry--mark::before {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.timeline-time {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin: 0 0 0.35rem;
-}
-
-.timeline-entry li {
-  margin: 0.25rem 0;
-}
-
 .fact-sources,
 .fact-disputed {
   display: block;
@@ -574,4 +550,173 @@ a:hover {
 
 .fact-disputed {
   color: var(--accent-text);
+}
+
+/* Story timeline: report volume as bars, turning points as dots. */
+.turns-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: -0.25rem 0 0.75rem;
+}
+
+.turns-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.turns-axis,
+.turns-stem {
+  stroke: var(--line);
+}
+
+.turns-bar {
+  fill: var(--turn-bar);
+}
+
+.turns-ticks {
+  position: relative;
+  height: 1.2rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.turns-ticks span {
+  position: absolute;
+  top: 0.15rem;
+  white-space: nowrap;
+  border-left: 1px solid var(--line);
+  padding-left: 0.25rem;
+}
+
+.turns-dot {
+  cursor: pointer;
+}
+
+.turns-hit {
+  fill: transparent;
+}
+
+.turns-mark {
+  stroke: var(--bg);
+  stroke-width: 1;
+}
+
+.turns-dot.is-current .turns-mark,
+.turns-dot:focus-visible .turns-mark {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+
+.turns-dot.is-current .turns-stem {
+  stroke: var(--fg);
+}
+
+.turns-dot--escalation .turns-mark { fill: var(--turn-escalation); }
+.turns-dot--decision .turns-mark { fill: var(--turn-decision); }
+.turns-dot--position .turns-mark { fill: var(--turn-position); }
+.turns-dot--legal .turns-mark { fill: var(--turn-legal); }
+.turns-dot--outcome .turns-mark { fill: var(--turn-outcome); }
+.turns-dot--agreement .turns-mark { fill: var(--turn-agreement); }
+
+.turns-kind {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.turns-kind--escalation { color: var(--turn-escalation); }
+.turns-kind--decision { color: var(--turn-decision); }
+.turns-kind--position { color: var(--turn-position); }
+.turns-kind--legal { color: var(--turn-legal); }
+.turns-kind--outcome { color: var(--turn-outcome); }
+.turns-kind--agreement { color: var(--turn-agreement); }
+
+.turns-list {
+  margin-top: 1rem;
+  max-height: 26rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+.turns-list li {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  border-radius: 6px;
+  scroll-margin-top: 1rem;
+}
+
+.turns-list li.is-current,
+.turns-list li:target {
+  background: var(--surface);
+}
+
+.turns-list p {
+  margin: 0;
+}
+
+.turns-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.turns-outlets {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Narrow screens: one turning point at a time. */
+.turns--stepper .turns-list {
+  max-height: none;
+  overflow: visible;
+}
+
+.turns--stepper .turns-list li {
+  display: none;
+  border: 1px solid var(--surface-line);
+  background: var(--surface);
+  padding: 0.85rem 0.9rem;
+  min-height: 7rem;
+}
+
+.turns--stepper .turns-list li.is-current {
+  display: block;
+}
+
+.turns-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.turns-nav[hidden] {
+  display: none;
+}
+
+.turns-step {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fg);
+  background: var(--pill);
+  border: 1px solid var(--surface-line);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+.turns-step:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.turns-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
