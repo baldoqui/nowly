@@ -20,6 +20,9 @@ columns it uses).
   article. Previous and next day skip days without reports; at the bottom, a bar per day of
   reports links to each day. `/pt/historia/<slug>` shows the latest day. An article links to its
   own day. All day pages are in the sitemap. No JavaScript.
+- A story's title is its name, which nowly_core may change as the story develops; the slug follows
+  it. Old slugs (`story_slugs`) redirect to the current address: a 301 from the server, and in
+  the static build a page with a canonical link and a refresh (kept out of the sitemap).
 
 Set `DATABASE_URL` in `.env` (see `.env.example`).
 

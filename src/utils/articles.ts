@@ -120,6 +120,23 @@ export async function listStories(lang: string): Promise<Story[]> {
   return rows;
 }
 
+// Slugs stories had before they were renamed, for redirects to the current
+// address (story_slugs in nowly_core).
+export async function listOldStorySlugs(lang: string): Promise<{ slug: string; storyId: string }[]> {
+  const { rows } = await pool.query(
+    `
+      SELECT o.slug, o.story_id AS "storyId"
+      FROM story_slugs o
+      JOIN stories s ON s.id = o.story_id
+      WHERE s.locale = ANY($1)
+      ORDER BY o.slug
+    `,
+    [LOCALES[lang] ?? []],
+  );
+
+  return rows;
+}
+
 export async function closeDatabase(): Promise<void> {
   await pool.end();
 }

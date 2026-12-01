@@ -3,8 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { i18n } from './utils/i18n.js';
-import { listStories } from './utils/articles.js';
-import { articlePage, indexPage, storyPage } from './utils/site.js';
+import { listOldStorySlugs, listStories } from './utils/articles.js';
+import { articlePage, indexPage, storyPage, storyPath } from './utils/site.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,9 +45,20 @@ for (const name of ['about', 'contact', 'privacy']) {
 // A story's latest day, or one day of it (/:lang/historia/:slug/2023-01-08).
 async function renderStory(res: express.Response, params: { lang: string; section: string; slug: string; day?: string }) {
   const lang = toLang(params.lang);
-  const story = params.section === i18n[lang].story_path
-    ? (await listStories(lang)).find((item) => item.slug === params.slug)
-    : undefined;
+  const isStory = params.section === i18n[lang].story_path;
+  const stories = isStory ? await listStories(lang) : [];
+  const story = stories.find((item) => item.slug === params.slug);
+
+  // A story's old slug (it was renamed) redirects to its current address.
+  if (isStory && !story) {
+    const old = (await listOldStorySlugs(lang)).find((item) => item.slug === params.slug);
+    const renamed = old && stories.find((item) => item.id === old.storyId);
+    if (renamed) {
+      res.redirect(301, storyPath(lang, renamed, params.day));
+      return;
+    }
+  }
+
   const page = story ? storyPage(lang, story, (await indexPage(lang)).articles, params.day ?? null) : null;
 
   if (!page) {
