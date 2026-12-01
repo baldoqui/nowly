@@ -3,7 +3,7 @@ import * as path from 'path';
 import { fileURLToPath } from 'url';
 import * as fs from 'node:fs/promises';
 import { i18n } from '../src/utils/i18n.js';
-import { closeDatabase, listStories } from '../src/utils/articles.js';
+import { closeDatabase, listOldStorySlugs, listStories } from '../src/utils/articles.js';
 import { articlePage, indexPage, storyPage, storyPath, TIME_ZONES } from '../src/utils/site.js';
 import { storyDays } from '../src/utils/storyDays.js';
 
@@ -19,6 +19,29 @@ async function render(template: string, data: object, outputFile: string) {
   const html = await ejs.renderFile(path.join(viewsPath, `${template}.ejs`), data);
   await fs.mkdir(path.dirname(path.join(docsPath, outputFile)), { recursive: true });
   await fs.writeFile(path.join(docsPath, outputFile), html);
+}
+
+// A page that sends browsers and crawlers from an old address to a new one.
+async function writeRedirect(from: string, to: string) {
+  const url = `${SITE_URL}${to}`;
+  const file = path.join(docsPath, `${from.slice(1)}.html`);
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(
+    file,
+    `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>nowly</title>
+  <link rel="canonical" href="${url}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=${to}">
+  <script>window.location.replace(${JSON.stringify(to)} + window.location.hash);</script>
+</head>
+<body><a href="${to}">${url}</a></body>
+</html>
+`,
+  );
 }
 
 async function generateStaticPages() {
@@ -64,7 +87,20 @@ async function generateStaticPages() {
       }
     }
 
-    console.log(`Generated ${page.articles.length} articles and ${stories.length} stories for ${lang}`);
+    // Old slugs of renamed stories (and their day pages) redirect to the
+    // current address. Static hosting has no server redirects, so each is a
+    // page pointing to the new one; they stay out of the sitemap.
+    const oldSlugs = await listOldStorySlugs(lang);
+    for (const old of oldSlugs) {
+      const story = stories.find((item) => item.id === old.storyId);
+      if (!story) continue;
+      await writeRedirect(storyPath(lang, old), storyPath(lang, story));
+      for (const day of storyDays(story, page.articles, TIME_ZONES[lang])) {
+        await writeRedirect(storyPath(lang, old, day.key), storyPath(lang, story, day.key));
+      }
+    }
+
+    console.log(`Generated ${page.articles.length} articles, ${stories.length} stories and ${oldSlugs.length} story redirects for ${lang}`);
   }
 
   await fs.writeFile(
