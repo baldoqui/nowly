@@ -594,6 +594,58 @@ a:hover {
   cursor: pointer;
 }
 
+.turns--live .turns-chart svg {
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.turns-guide {
+  stroke: var(--muted);
+  stroke-dasharray: 2 3;
+}
+
+.turns-dot.is-hover .turns-mark {
+  stroke: var(--fg);
+  stroke-width: 1.5;
+}
+
+/* Keeps its line even when empty, so hovering does not move the chart. */
+.turns-preview {
+  min-height: 1.3em;
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+  .turns-preview {
+    display: none;
+  }
+}
+
+.turns-article {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.turns-article span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.turns-article:hover span {
+  text-decoration: underline;
+}
+
 .turns-hit {
   fill: transparent;
 }

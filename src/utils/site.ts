@@ -1,6 +1,6 @@
 import { i18n } from './i18n.js';
 import { type Article, listArticles, type Story } from './articles.js';
-import { storyChart } from './turningPoints.js';
+import { overlap, storyChart, type TurningPoint, words } from './turningPoints.js';
 
 type Lang = keyof typeof i18n;
 
@@ -130,8 +130,43 @@ export function articlePage(lang: Lang, article: Article, articles: Article[], s
   };
 }
 
+const HOUR = 3600 * 1000;
+
+// Share of a turning point's words an article must contain to count as
+// telling it.
+const TELLS = 0.6;
+
+// The article that told a turning point, among the story's articles from 6
+// hours before it to a day after: the earliest whose title and lead hold most
+// of its words (the article is about it); else the earliest whose text does
+// (it is mentioned in passing); else the one holding the most; else the first
+// published after it. The article written for the event that brought the fact
+// is no better a guess: a window's article is about its main development, not
+// every fact in it.
+function articleFor(turn: TurningPoint, articles: Article[]) {
+  const at = turn.at.getTime();
+  const wanted = words(`${turn.subject} ${turn.value}`);
+  const near = articles
+    .filter((item) => item.publishedAt.getTime() >= at - 6 * HOUR && item.publishedAt.getTime() <= at + 24 * HOUR)
+    .map((item) => ({
+      item,
+      headline: overlap(wanted, words(`${item.title} ${item.lead}`)),
+      text: overlap(wanted, words([item.title, item.lead, item.body, ...(item.updates ?? []).map((update) => update.text)].join(' '))),
+    }));
+  const about = near.find((candidate) => candidate.headline >= TELLS) ?? near.find((candidate) => candidate.text >= TELLS);
+  if (about) return about.item;
+  const most = near.reduce<(typeof near)[number] | null>((best, candidate) => (candidate.text > (best?.text ?? 0) ? candidate : best), null);
+  return most?.item ?? articles.find((item) => item.publishedAt.getTime() >= at) ?? articles.at(-1) ?? null;
+}
+
+// A story's page: what is known now, its turning points over time, where
+// outlets disagree, who is involved and who reported first.
 export function storyPage(lang: Lang, story: Story, articles: Article[]) {
   const strings = i18n[lang];
+  const inStory = articles
+    .filter((item) => item.storyId === story.id)
+    .sort((a, b) => a.publishedAt.getTime() - b.publishedAt.getTime());
+  const chart = storyChart(story, LOCALES[lang], TIME_ZONES[lang]);
 
   return {
     ...strings,
@@ -139,12 +174,10 @@ export function storyPage(lang: Lang, story: Story, articles: Article[]) {
     lang,
     i18n,
     story,
-    articles: articles
-      .filter((item) => item.storyId === story.id)
-      .sort((a, b) => a.publishedAt.getTime() - b.publishedAt.getTime()),
-    chart: storyChart(story, LOCALES[lang], TIME_ZONES[lang]),
+    articles: inStory,
+    chart,
+    turnArticles: chart.turns.map((turn) => articleFor(turn, inStory)),
     relationName: (relation: string) => strings.relations[relation] ?? relation,
-    current: story.ledger.facts.filter((fact) => fact.current),
     title: `${story.title} · nowly`,
     description: story.summary,
   };
