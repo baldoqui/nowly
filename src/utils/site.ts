@@ -123,6 +123,7 @@ export function articlePage(lang: Lang, article: Article, articles: Article[], s
     article,
     story,
     storyPath: story ? storyPath(lang, story, dayKey(article.publishedAt, TIME_ZONES[lang])) : null,
+    storySize: inStory.length,
     next: position >= 0 ? inStory[position + 1] ?? null : null,
     previous: position > 0 ? inStory[position - 1] ?? null : null,
     related,
