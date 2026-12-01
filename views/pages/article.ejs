@@ -28,24 +28,6 @@
         </section>
       <% }) %>
 
-      <% if (!article.sources) { %>
-        <p class="article-meta"><%= sources_missing %></p>
-      <% } else if (article.sources.length > 0) { %>
-        <section class="sources">
-          <h2><%= sources %></h2>
-          <ul>
-            <% article.sources.forEach((source) => { %>
-              <li>
-                <a href="<%= source.url %>" rel="noopener" target="_blank">
-                  <span><strong><%= source.name %></strong><% if (source.title) { %> <span class="source-title">· <%= source.title %></span><% } %></span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-                </a>
-              </li>
-            <% }) %>
-          </ul>
-        </section>
-      <% } %>
-
       <% if (next || previous || story) { %>
         <nav class="story-links" aria-label="<%= follow_story %>">
           <% if (next) { %>
@@ -64,6 +46,24 @@
             <a class="story-page-link" href="<%= storyPath %>"><%= follow_story %>: <%= story.title %> →</a>
           <% } %>
         </nav>
+      <% } %>
+
+      <% if (!article.sources) { %>
+        <p class="article-meta"><%= sources_missing %></p>
+      <% } else if (article.sources.length > 0) { %>
+        <section class="sources">
+          <h2><%= sources %></h2>
+          <ul>
+            <% article.sources.forEach((source) => { %>
+              <li>
+                <a href="<%= source.url %>" rel="noopener" target="_blank">
+                  <span><strong><%= source.name %></strong><% if (source.title) { %> <span class="source-title">· <%= source.title %></span><% } %></span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </li>
+            <% }) %>
+          </ul>
+        </section>
       <% } %>
 
       <% if (related.length > 0) { %>
