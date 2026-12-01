@@ -25,13 +25,14 @@
           <h2><%= timeline %></h2>
           <p class="turns-hint"><%= timeline_hint %></p>
           <div class="turns-chart">
+            <p class="turns-preview" aria-hidden="true"></p>
             <svg viewBox="0 0 <%= chart.width %> <%= chart.height %>" role="group" aria-label="<%= timeline %>">
               <line class="turns-axis" x1="0" x2="<%= chart.width %>" y1="<%= chart.base %>" y2="<%= chart.base %>"></line>
               <% chart.bars.forEach((bar) => { if (bar.height > 0) { %>
                 <rect class="turns-bar" x="<%= bar.x.toFixed(2) %>" y="<%= bar.y.toFixed(2) %>" width="<%= bar.width.toFixed(2) %>" height="<%= bar.height.toFixed(2) %>"><title><%= bar.title %></title></rect>
               <% } }) %>
               <% chart.turns.forEach((turn) => { %>
-                <a href="#turn-<%= turn.index + 1 %>" class="turns-dot turns-dot--<%= turn.kind %>" data-turn="<%= turn.index %>" aria-label="<%= turn.label %>: <%= turn.subject %>">
+                <a href="#turn-<%= turn.index + 1 %>" class="turns-dot turns-dot--<%= turn.kind %>" data-turn="<%= turn.index %>" data-x="<%= turn.x.toFixed(2) %>" data-y="<%= turn.y.toFixed(2) %>" aria-label="<%= turn.label %>: <%= turn.subject %>">
                   <title><%= turn.label %> · <%= turn.subject %></title>
                   <line class="turns-stem" x1="<%= turn.x.toFixed(2) %>" x2="<%= turn.x.toFixed(2) %>" y1="<%= turn.y.toFixed(2) %>" y2="<%= chart.base %>"></line>
                   <circle class="turns-hit" cx="<%= turn.x.toFixed(2) %>" cy="<%= turn.y.toFixed(2) %>" r="<%= (turn.r + 4).toFixed(2) %>"></circle>
@@ -45,9 +46,13 @@
           </div>
           <ol class="turns-list">
             <% chart.turns.forEach((turn) => { %>
+              <% const turnArticle = turnArticles[turn.index]; %>
               <li id="turn-<%= turn.index + 1 %>" data-turn="<%= turn.index %>">
                 <p class="turns-meta"><time datetime="<%= turn.at.toISOString() %>"><%= turn.label %></time> · <span class="turns-kind turns-kind--<%= turn.kind %>"><%= turn_kinds[turn.kind] ?? turn.kind %></span></p>
                 <p><strong><%= turn.subject %></strong> <%= turn.value %> <span class="turns-outlets"><%= outlets_count(turn.outlets) %></span></p>
+                <% if (turnArticle) { %>
+                  <a class="turns-article" href="/<%= lang %>/<%= turnArticle.slug %>"><span><%= turnArticle.title %></span> →</a>
+                <% } %>
               </li>
             <% }) %>
           </ol>
@@ -56,21 +61,6 @@
             <span class="turns-count" aria-live="polite" data-of="<%= turn_of('{i}', chart.turns.length) %>"></span>
             <button type="button" class="turns-step" data-step="1"><%= turn_next %></button>
           </div>
-        </section>
-      <% } %>
-
-      <% if (story.ledger.changes.length > 0) { %>
-        <section>
-          <h2><%= what_changed %></h2>
-          <ul class="changes">
-            <% story.ledger.changes.forEach((change) => { %>
-              <li>
-                <strong><%= change.subject %></strong> · <%= relationName(change.relation) %><% if (change.aspect) { %> (<%= change.aspect %>)<% } %>:
-                <%= change.from %> → <%= change.to %>
-                <span class="fact-sources"><%= dateTime(new Date(change.at)) %> · <%= according_to(change.sources.join(', ')) %></span>
-              </li>
-            <% }) %>
-          </ul>
         </section>
       <% } %>
 

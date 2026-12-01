@@ -21,6 +21,8 @@ export interface Article {
   publishedAt: Date;
   // Null on articles written before stories existed.
   storyId: string | null;
+  // The event whose window produced the article.
+  eventId: string | null;
   kind: 'original' | 'followup' | null;
   previousArticleId: string | null;
   // Paragraphs added later, oldest first.
@@ -85,6 +87,7 @@ export async function listArticles(lang: string): Promise<Article[]> {
         country, sources,
         published_at AS "publishedAt",
         story_id AS "storyId",
+        event_id AS "eventId",
         kind,
         previous_article_id AS "previousArticleId",
         updates, related

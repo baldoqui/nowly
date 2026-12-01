@@ -48,12 +48,12 @@ const STOPWORDS = new Set([
   'the', 'and', 'for', 'with', 'was', 'were', 'has', 'had', 'have', 'been', 'from', 'that', 'its', 'after',
 ]);
 
-function words(text: string) {
+export function words(text: string) {
   const normalized = text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/(\d)[.,](\d)/g, '$1$2');
   return new Set(normalized.split(/[^\p{L}\p{N}]+/u).filter((word) => (word.length >= 3 || /\d/.test(word)) && !STOPWORDS.has(word)));
 }
 
-function overlap(a: Set<string>, b: Set<string>) {
+export function overlap(a: Set<string>, b: Set<string>) {
   if (a.size === 0 || b.size === 0) return 0;
   let shared = 0;
   for (const word of a) if (b.has(word)) shared++;
