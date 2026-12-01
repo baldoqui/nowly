@@ -42,19 +42,24 @@ for (const name of ['about', 'contact', 'privacy']) {
   });
 }
 
-app.get('/:lang/:section/:slug', async (req, res) => {
-  const lang = toLang(req.params.lang);
-  const story = req.params.section === i18n[lang].story_path
-    ? (await listStories(lang)).find((item) => item.slug === req.params.slug)
+// A story's latest day, or one day of it (/:lang/historia/:slug/2023-01-08).
+async function renderStory(res: express.Response, params: { lang: string; section: string; slug: string; day?: string }) {
+  const lang = toLang(params.lang);
+  const story = params.section === i18n[lang].story_path
+    ? (await listStories(lang)).find((item) => item.slug === params.slug)
     : undefined;
+  const page = story ? storyPage(lang, story, (await indexPage(lang)).articles, params.day ?? null) : null;
 
-  if (!story) {
+  if (!page) {
     res.status(404).send('Not found');
     return;
   }
 
-  res.render('pages/story', storyPage(lang, story, (await indexPage(lang)).articles));
-});
+  res.render('pages/story', page);
+}
+
+app.get('/:lang/:section/:slug', (req, res) => renderStory(res, req.params));
+app.get('/:lang/:section/:slug/:day', (req, res) => renderStory(res, req.params));
 
 app.get('/:lang/:slug', async (req, res) => {
   const lang = toLang(req.params.lang);

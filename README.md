@@ -13,16 +13,13 @@ columns it uses).
 - At the end of an article: the follow-up ("what happened next"), the article before it in the
   same story, a link to the story page, and up to three similar articles of other stories.
 - Updates nowly_core appends to an article (`updates`) are shown after its text with their time.
-- Story pages (`/pt/historia/<slug>`, `/en/story/<slug>`): what is known now, the timeline,
-  where outlets disagree, who is involved and who reported first. They are in the sitemap.
-- The timeline (`src/utils/turningPoints.ts`, `public/story.js`) charts reports over time as bars
-  and up to 30 turning points as dots: facts nowly_core marked as significant developments, with
-  paraphrases of one development counted once. The whole chart is the target: pointing at it
-  marks the nearest turning point and a click or tap selects it; on phones dragging a finger
-  moves through them and the list shows one at a time with Previous and Next. Each turning point
-  links to the story's article that told it (`articleFor` in `src/utils/site.ts`, matched by
-  wording, since nowly_core does not record which facts an article was written from). Without
-  JavaScript the dots link to the list.
+- Story pages, one day per page (`src/utils/storyDays.ts`): `/pt/historia/<slug>/<YYYY-MM-DD>`
+  (`/en/story/...`) shows that day's articles in full, the updates appended that day to older
+  ones and, on a day whose reports brought nothing new, the article they repeated. Days are in
+  the page's time zone (São Paulo for Portuguese, UTC for English) and start at the story's first
+  article. Previous and next day skip days without reports; at the bottom, a bar per day of
+  reports links to each day. `/pt/historia/<slug>` shows the latest day. An article links to its
+  own day. All day pages are in the sitemap. No JavaScript.
 
 Set `DATABASE_URL` in `.env` (see `.env.example`).
 

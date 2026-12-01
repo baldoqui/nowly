@@ -4,7 +4,8 @@ import { fileURLToPath } from 'url';
 import * as fs from 'node:fs/promises';
 import { i18n } from '../src/utils/i18n.js';
 import { closeDatabase, listStories } from '../src/utils/articles.js';
-import { articlePage, indexPage, storyPage, storyPath } from '../src/utils/site.js';
+import { articlePage, indexPage, storyPage, storyPath, TIME_ZONES } from '../src/utils/site.js';
+import { storyDays } from '../src/utils/storyDays.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,10 +52,16 @@ async function generateStaticPages() {
       urls.push(`/${lang}/${encodeURIComponent(article.slug)}`);
     }
 
+    // A story's address shows its latest day; each day has its own page.
     for (const story of stories) {
-      const path = storyPath(lang, story);
-      await render('story', storyPage(lang, story, page.articles), `${path.slice(1)}.html`);
-      urls.push(`/${lang}/${i18n[lang].story_path}/${encodeURIComponent(story.slug)}`);
+      const latest = storyPage(lang, story, page.articles);
+      if (!latest) continue;
+      await render('story', latest, `${storyPath(lang, story).slice(1)}.html`);
+      urls.push(storyPath(lang, { slug: encodeURIComponent(story.slug) }));
+      for (const day of storyDays(story, page.articles, TIME_ZONES[lang])) {
+        await render('story', storyPage(lang, story, page.articles, day.key) as object, `${storyPath(lang, story, day.key).slice(1)}.html`);
+        urls.push(storyPath(lang, { slug: encodeURIComponent(story.slug) }, day.key));
+      }
     }
 
     console.log(`Generated ${page.articles.length} articles and ${stories.length} stories for ${lang}`);

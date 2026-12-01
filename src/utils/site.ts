@@ -1,12 +1,12 @@
 import { i18n } from './i18n.js';
 import { type Article, listArticles, type Story } from './articles.js';
-import { overlap, storyChart, type TurningPoint, words } from './turningPoints.js';
+import { dayKey, dayPage, storyDays } from './storyDays.js';
 
 type Lang = keyof typeof i18n;
 
 const LOCALES: Record<Lang, string> = { en: 'en-US', pt: 'pt-BR' };
 // Times are shown in São Paulo time for Portuguese readers and in UTC otherwise.
-const TIME_ZONES: Record<Lang, string> = { en: 'UTC', pt: 'America/Sao_Paulo' };
+export const TIME_ZONES: Record<Lang, string> = { en: 'UTC', pt: 'America/Sao_Paulo' };
 
 export interface DayGroup {
   label: string;
@@ -90,8 +90,9 @@ export async function indexPage(lang: Lang, page = 1) {
 
 const RELATED = 3;
 
-export function storyPath(lang: Lang, story: Pick<Story, 'slug'>) {
-  return `/${lang}/${i18n[lang].story_path}/${story.slug}`;
+// A story's page, or one day of it (YYYY-MM-DD in the page's time zone).
+export function storyPath(lang: Lang, story: Pick<Story, 'slug'>, day?: string) {
+  return `/${lang}/${i18n[lang].story_path}/${story.slug}${day ? `/${day}` : ''}`;
 }
 
 // The article's neighbours in its story, its story, and similar articles of
@@ -121,7 +122,7 @@ export function articlePage(lang: Lang, article: Article, articles: Article[], s
     i18n,
     article,
     story,
-    storyPath: story ? storyPath(lang, story) : null,
+    storyPath: story ? storyPath(lang, story, dayKey(article.publishedAt, TIME_ZONES[lang])) : null,
     next: position >= 0 ? inStory[position + 1] ?? null : null,
     previous: position > 0 ? inStory[position - 1] ?? null : null,
     related,
@@ -130,55 +131,26 @@ export function articlePage(lang: Lang, article: Article, articles: Article[], s
   };
 }
 
-const HOUR = 3600 * 1000;
-
-// Share of a turning point's words an article must contain to count as
-// telling it.
-const TELLS = 0.6;
-
-// The article that told a turning point, among the story's articles from 6
-// hours before it to a day after: the earliest whose title and lead hold most
-// of its words (the article is about it); else the earliest whose text does
-// (it is mentioned in passing); else the one holding the most; else the first
-// published after it. The article written for the event that brought the fact
-// is no better a guess: a window's article is about its main development, not
-// every fact in it.
-function articleFor(turn: TurningPoint, articles: Article[]) {
-  const at = turn.at.getTime();
-  const wanted = words(`${turn.subject} ${turn.value}`);
-  const near = articles
-    .filter((item) => item.publishedAt.getTime() >= at - 6 * HOUR && item.publishedAt.getTime() <= at + 24 * HOUR)
-    .map((item) => ({
-      item,
-      headline: overlap(wanted, words(`${item.title} ${item.lead}`)),
-      text: overlap(wanted, words([item.title, item.lead, item.body, ...(item.updates ?? []).map((update) => update.text)].join(' '))),
-    }));
-  const about = near.find((candidate) => candidate.headline >= TELLS) ?? near.find((candidate) => candidate.text >= TELLS);
-  if (about) return about.item;
-  const most = near.reduce<(typeof near)[number] | null>((best, candidate) => (candidate.text > (best?.text ?? 0) ? candidate : best), null);
-  return most?.item ?? articles.find((item) => item.publishedAt.getTime() >= at) ?? articles.at(-1) ?? null;
-}
-
-// A story's page: what is known now, its turning points over time, where
-// outlets disagree, who is involved and who reported first.
-export function storyPage(lang: Lang, story: Story, articles: Article[]) {
-  const strings = i18n[lang];
-  const inStory = articles
-    .filter((item) => item.storyId === story.id)
-    .sort((a, b) => a.publishedAt.getTime() - b.publishedAt.getTime());
-  const chart = storyChart(story, LOCALES[lang], TIME_ZONES[lang]);
+// One day of a story (the latest when day is null): its articles in full,
+// links to the previous and next days with news, and reports per day as bars
+// linking to each day. Null when the story has nothing on that day.
+export function storyPage(lang: Lang, story: Story, articles: Article[], day: string | null = null) {
+  const days = storyDays(story, articles, TIME_ZONES[lang]);
+  const page = dayPage(days, day, LOCALES[lang]);
+  if (!page) return null;
+  const pageHelpers = helpers(lang);
 
   return {
-    ...strings,
-    ...helpers(lang),
+    ...i18n[lang],
+    ...pageHelpers,
     lang,
     i18n,
     story,
-    articles: inStory,
-    chart,
-    turnArticles: chart.turns.map((turn) => articleFor(turn, inStory)),
-    relationName: (relation: string) => strings.relations[relation] ?? relation,
-    title: `${story.title} · nowly`,
-    description: story.summary,
+    ...page,
+    dayPath: (key: string) => storyPath(lang, story, key),
+    // Whether an update was appended on the day its article came out.
+    onDay: (at: string, publishedAt: Date) => dayKey(new Date(at), TIME_ZONES[lang]) === dayKey(publishedAt, TIME_ZONES[lang]),
+    title: `${story.title} · ${pageHelpers.dayLabel(page.day.date)} · nowly`,
+    description: page.day.articles[0]?.lead ?? story.summary,
   };
 }
