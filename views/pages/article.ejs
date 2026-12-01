@@ -30,6 +30,13 @@
 
       <% if (next || previous || story) { %>
         <nav class="story-links" aria-label="<%= follow_story %>">
+          <% if (story) { %>
+            <a class="story-follow" href="<%= storyPath %>">
+              <small><%= follow_story %></small>
+              <strong><%= story.title %></strong>
+              <span class="story-follow-meta"><%= story_size(storySize) %> <span aria-hidden="true">→</span></span>
+            </a>
+          <% } %>
           <% if (next) { %>
             <a class="story-next" href="/<%= lang %>/<%= next.slug %>">
               <small><%= followup %> · <%= dateTime(next.publishedAt) %></small>
@@ -41,9 +48,6 @@
               <small><%= before %> · <%= dateTime(previous.publishedAt) %></small>
               <span><%= previous.title %></span>
             </a>
-          <% } %>
-          <% if (story) { %>
-            <a class="story-page-link" href="<%= storyPath %>"><%= follow_story %>: <%= story.title %> →</a>
           <% } %>
         </nav>
       <% } %>

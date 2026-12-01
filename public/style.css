@@ -495,10 +495,35 @@ a:hover {
   border: 1px solid var(--line);
 }
 
-.story-links .story-page-link {
-  padding: 0;
-  color: var(--accent-text);
-  font-weight: 500;
+/* The story itself comes first and stands out from the previous and next
+   articles. */
+.story-links .story-follow {
+  gap: 0.3rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.story-links .story-follow:hover {
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+}
+
+.story-links .story-follow small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.story-follow strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.story-follow-meta {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .related h2 {
