@@ -1,109 +1,90 @@
 <%- include('../partials/header', { i18n: i18n, lang: lang }); %>
 
+<%
+  const dayNav = () => { %>
+    <nav class="day-nav" aria-label="<%= days_nav %>">
+      <% if (previous) { %>
+        <a class="day-step" href="<%= dayPath(previous.key) %>" rel="prev">← <span><%= previous_day %></span></a>
+      <% } else { %><span class="day-step day-step--off" aria-hidden="true">← <span><%= previous_day %></span></span><% } %>
+      <span class="day-count"><%= day_of(index + 1, total) %></span>
+      <% if (next) { %>
+        <a class="day-step" href="<%= dayPath(next.key) %>" rel="next"><span><%= next_day %></span> →</a>
+      <% } else { %><span class="day-step day-step--off" aria-hidden="true"><span><%= next_day %></span> →</span><% } %>
+    </nav>
+<% };
+  const articleBlock = (item, label) => { %>
+    <article class="day-article" lang="<%= item.locale %>">
+      <% if (label) { %><p class="day-label"><%= label %></p><% } %>
+      <h2 class="day-article-title"><a href="/<%= lang %>/<%= item.slug %>"><%= item.title %></a></h2>
+      <p class="article-meta"><%= dateTime(item.publishedAt) %><% if (sourcesCount(item)) { %> · <%= sourcesCount(item) %><% } %></p>
+      <p class="article-lead"><%= item.lead %></p>
+      <% paragraphs(item.body).forEach((paragraph) => { %><p><%= paragraph %></p><% }) %>
+      <% (item.updates || []).filter((update) => onDay(update.at, item.publishedAt)).forEach((update) => { %>
+        <section class="update">
+          <p class="update-time"><%= updated_at(time(new Date(update.at))) %></p>
+          <p><%= update.text %></p>
+        </section>
+      <% }) %>
+      <% if (item.sources && item.sources.length > 0) { %>
+        <p class="day-sources"><%= sources %>:
+          <% item.sources.forEach((source, i) => { %><a href="<%= source.url %>" rel="noopener" target="_blank"><%= source.name %></a><%= i < item.sources.length - 1 ? ', ' : '' %><% }) %>
+        </p>
+      <% } %>
+    </article>
+<% }; %>
+
   <main id="content" class="container container--narrow">
     <a href="/<%= lang %>/" class="back-link">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       <%= back_to_all %>
     </a>
 
-    <article class="article story-page" lang="<%= story.locale %>">
+    <header class="day-header">
       <% if (story.category && i18n[lang].categories[story.category]) { %>
         <p class="kicker"><span class="kicker-category"><%= i18n[lang].categories[story.category] %></span></p>
       <% } %>
       <h1 class="article-title"><%= story.title %></h1>
-      <p class="article-meta"><%= dateTime(story.firstSeenAt) %> – <%= dateTime(story.lastSeenAt) %> · <%= facts_count(story.ledger.facts.length) %></p>
+      <p class="day-date"><%= dayLabel(day.date) %></p>
+    </header>
 
-      <% if (story.summary) { %>
-        <section>
-          <h2><%= what_we_know %></h2>
-          <p class="article-lead"><%= story.summary %></p>
-        </section>
-      <% } %>
+    <% if (total > 1) { dayNav(); } %>
 
-      <% if (chart.turns.length > 0) { %>
-        <section class="turns" data-turns>
-          <h2><%= timeline %></h2>
-          <p class="turns-hint"><%= timeline_hint %></p>
-          <div class="turns-chart">
-            <p class="turns-preview" aria-hidden="true"></p>
-            <svg viewBox="0 0 <%= chart.width %> <%= chart.height %>" role="group" aria-label="<%= timeline %>">
-              <line class="turns-axis" x1="0" x2="<%= chart.width %>" y1="<%= chart.base %>" y2="<%= chart.base %>"></line>
-              <% chart.bars.forEach((bar) => { if (bar.height > 0) { %>
-                <rect class="turns-bar" x="<%= bar.x.toFixed(2) %>" y="<%= bar.y.toFixed(2) %>" width="<%= bar.width.toFixed(2) %>" height="<%= bar.height.toFixed(2) %>"><title><%= bar.title %></title></rect>
-              <% } }) %>
-              <% chart.turns.forEach((turn) => { %>
-                <a href="#turn-<%= turn.index + 1 %>" class="turns-dot turns-dot--<%= turn.kind %>" data-turn="<%= turn.index %>" data-x="<%= turn.x.toFixed(2) %>" data-y="<%= turn.y.toFixed(2) %>" aria-label="<%= turn.label %>: <%= turn.subject %>">
-                  <title><%= turn.label %> · <%= turn.subject %></title>
-                  <line class="turns-stem" x1="<%= turn.x.toFixed(2) %>" x2="<%= turn.x.toFixed(2) %>" y1="<%= turn.y.toFixed(2) %>" y2="<%= chart.base %>"></line>
-                  <circle class="turns-hit" cx="<%= turn.x.toFixed(2) %>" cy="<%= turn.y.toFixed(2) %>" r="<%= (turn.r + 4).toFixed(2) %>"></circle>
-                  <circle class="turns-mark" cx="<%= turn.x.toFixed(2) %>" cy="<%= turn.y.toFixed(2) %>" r="<%= turn.r.toFixed(2) %>"></circle>
-                </a>
-              <% }) %>
-            </svg>
-            <div class="turns-ticks" aria-hidden="true">
-              <% chart.ticks.forEach((tick) => { %><span style="left: <%= (tick.x / chart.width * 100).toFixed(2) %>%"><%= tick.label %></span><% }) %>
-            </div>
-          </div>
-          <ol class="turns-list">
-            <% chart.turns.forEach((turn) => { %>
-              <% const turnArticle = turnArticles[turn.index]; %>
-              <li id="turn-<%= turn.index + 1 %>" data-turn="<%= turn.index %>">
-                <p class="turns-meta"><time datetime="<%= turn.at.toISOString() %>"><%= turn.label %></time> · <span class="turns-kind turns-kind--<%= turn.kind %>"><%= turn_kinds[turn.kind] ?? turn.kind %></span></p>
-                <p><strong><%= turn.subject %></strong> <%= turn.value %> <span class="turns-outlets"><%= outlets_count(turn.outlets) %></span></p>
-                <% if (turnArticle) { %>
-                  <a class="turns-article" href="/<%= lang %>/<%= turnArticle.slug %>"><span><%= turnArticle.title %></span> →</a>
-                <% } %>
-              </li>
-            <% }) %>
-          </ol>
-          <div class="turns-nav" hidden>
-            <button type="button" class="turns-step" data-step="-1"><%= turn_previous %></button>
-            <span class="turns-count" aria-live="polite" data-of="<%= turn_of('{i}', chart.turns.length) %>"></span>
-            <button type="button" class="turns-step" data-step="1"><%= turn_next %></button>
-          </div>
-        </section>
-      <% } %>
+    <% day.articles.forEach((item) => { articleBlock(item, null); }) %>
 
-      <% if (story.ledger.contradictions.length > 0) { %>
-        <section>
-          <h2><%= disagreements %></h2>
-          <ul class="changes">
-            <% story.ledger.contradictions.forEach((item) => { %>
-              <li>
-                <strong><%= item.subject %></strong> · <%= relationName(item.relation) %><% if (item.aspect) { %> (<%= item.aspect %>)<% } %>:
-                <%= item.values.map((v) => `${v.value} (${v.sources.join(', ')})`).join(' / ') %>
-              </li>
-            <% }) %>
-          </ul>
-        </section>
-      <% } %>
-
-      <% if (story.ledger.people.length > 0) { %>
-        <section>
-          <h2><%= people %></h2>
-          <p><%= story.ledger.people.slice(0, 15).map((person) => person.name).join(' · ') %></p>
-        </section>
-      <% } %>
-
-      <section>
-        <h2><%= coverage %></h2>
-        <p><%= coverage_text(story.ledger.coverage.reports, story.ledger.coverage.outlets) %>
-          <% if (story.ledger.coverage.firstOutlets.length > 0) { %><%= first_reported %>: <%= story.ledger.coverage.firstOutlets.join(', ') %>.<% } %></p>
+    <% if (day.updates.length > 0) { %>
+      <section class="day-updates">
+        <% day.updates.forEach((update) => { %>
+          <section class="update">
+            <p class="update-time"><%= updated_at(time(update.at)) %> · <a href="/<%= lang %>/<%= update.article.slug %>"><%= update.article.title %></a></p>
+            <p><%= update.text %></p>
+          </section>
+        <% }) %>
       </section>
+    <% } %>
 
-      <% if (articles.length > 0) { %>
-        <section class="related">
-          <h2><%= story_articles %></h2>
-          <ul>
-            <% articles.forEach((item) => { %>
-              <li><a href="/<%= lang %>/<%= item.slug %>"><%= dateTime(item.publishedAt) %> · <%= item.title %></a></li>
-            <% }) %>
-          </ul>
-        </section>
-      <% } %>
-    </article>
+    <% if (repeated) { %>
+      <p class="day-notice"><%= nothing_new(day.reports) %></p>
+      <% articleBlock(repeated, dateTime(repeated.publishedAt)); %>
+    <% } %>
+
+    <% if (total > 1) { %>
+      <% dayNav(); %>
+      <section class="day-chart">
+        <h2><%= reports_per_day %></h2>
+        <div class="day-bars">
+          <% bars.forEach((bar) => { %>
+            <% if (bar.day) { %>
+              <a class="day-bar<%= bar.key === day.key ? ' is-current' : '' %>" href="<%= dayPath(bar.key) %>"<% if (bar.key === day.key) { %> aria-current="page"<% } %> title="<%= dayLabel(bar.day.date) %> · <%= reports_count(bar.day.reports) %>">
+                <span class="day-bar-fill" style="height: <%= bar.height.toFixed(1) %>%"></span>
+                <span class="day-bar-label"><%= bar.label ?? '' %></span>
+              </a>
+            <% } else { %>
+              <span class="day-bar day-bar--empty" aria-hidden="true"><span class="day-bar-fill"></span><span class="day-bar-label"><%= bar.label ?? '' %></span></span>
+            <% } %>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
   </main>
-
-  <script src="/story.js" defer></script>
 
 <%- include('../partials/footer'); %>
