@@ -1,5 +1,6 @@
 import { i18n } from './i18n.js';
-import { type Article, type LedgerFact, listArticles, type Story } from './articles.js';
+import { type Article, listArticles, type Story } from './articles.js';
+import { storyChart } from './turningPoints.js';
 
 type Lang = keyof typeof i18n;
 
@@ -129,25 +130,8 @@ export function articlePage(lang: Lang, article: Article, articles: Article[], s
   };
 }
 
-// "Subject (what is counted): value"; the aspect says what a number or situation is about.
-const factLine = (fact: LedgerFact) => {
-  const subject = fact.aspect ? `${fact.subject} (${fact.aspect})` : fact.subject;
-  return subject ? `${subject}: ${fact.value}` : fact.value;
-};
-
-// A story's page: what is known now, its timeline, what changed, who is
-// involved, where outlets disagree and who reported first.
 export function storyPage(lang: Lang, story: Story, articles: Article[]) {
   const strings = i18n[lang];
-  const facts = new Map(story.ledger.facts.map((fact) => [fact.id, fact]));
-  const timeline = story.ledger.timeline
-    .map((entry) => ({
-      at: new Date(entry.at),
-      kind: entry.kind,
-      outlets: entry.outlets,
-      facts: entry.facts.flatMap((id) => (facts.get(id) ? [facts.get(id) as LedgerFact] : [])),
-    }))
-    .filter((entry) => entry.facts.length > 0);
 
   return {
     ...strings,
@@ -158,8 +142,7 @@ export function storyPage(lang: Lang, story: Story, articles: Article[]) {
     articles: articles
       .filter((item) => item.storyId === story.id)
       .sort((a, b) => a.publishedAt.getTime() - b.publishedAt.getTime()),
-    entries: timeline,
-    factLine,
+    chart: storyChart(story, LOCALES[lang], TIME_ZONES[lang]),
     relationName: (relation: string) => strings.relations[relation] ?? relation,
     current: story.ledger.facts.filter((fact) => fact.current),
     title: `${story.title} · nowly`,

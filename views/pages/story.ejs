@@ -20,25 +20,42 @@
         </section>
       <% } %>
 
-      <% if (entries.length > 0) { %>
-        <section>
+      <% if (chart.turns.length > 0) { %>
+        <section class="turns" data-turns>
           <h2><%= timeline %></h2>
-          <ol class="timeline">
-            <% entries.forEach((entry) => { %>
-              <li class="timeline-entry<%= entry.kind === 'major' || entry.kind === 'birth' ? ' timeline-entry--mark' : '' %>">
-                <p class="timeline-time"><%= dateTime(entry.at) %></p>
-                <ul>
-                  <% entry.facts.forEach((fact) => { %>
-                    <li>
-                      <%= factLine(fact) %>
-                      <span class="fact-sources"><%= according_to(fact.sources.join(', ')) %></span>
-                      <% if (fact.contradictedBy.length > 0) { %><span class="fact-disputed">≠ <%= fact.contradictedBy.join(', ') %></span><% } %>
-                    </li>
-                  <% }) %>
-                </ul>
+          <p class="turns-hint"><%= timeline_hint %></p>
+          <div class="turns-chart">
+            <svg viewBox="0 0 <%= chart.width %> <%= chart.height %>" role="group" aria-label="<%= timeline %>">
+              <line class="turns-axis" x1="0" x2="<%= chart.width %>" y1="<%= chart.base %>" y2="<%= chart.base %>"></line>
+              <% chart.bars.forEach((bar) => { if (bar.height > 0) { %>
+                <rect class="turns-bar" x="<%= bar.x.toFixed(2) %>" y="<%= bar.y.toFixed(2) %>" width="<%= bar.width.toFixed(2) %>" height="<%= bar.height.toFixed(2) %>"><title><%= bar.title %></title></rect>
+              <% } }) %>
+              <% chart.turns.forEach((turn) => { %>
+                <a href="#turn-<%= turn.index + 1 %>" class="turns-dot turns-dot--<%= turn.kind %>" data-turn="<%= turn.index %>" aria-label="<%= turn.label %>: <%= turn.subject %>">
+                  <title><%= turn.label %> · <%= turn.subject %></title>
+                  <line class="turns-stem" x1="<%= turn.x.toFixed(2) %>" x2="<%= turn.x.toFixed(2) %>" y1="<%= turn.y.toFixed(2) %>" y2="<%= chart.base %>"></line>
+                  <circle class="turns-hit" cx="<%= turn.x.toFixed(2) %>" cy="<%= turn.y.toFixed(2) %>" r="<%= (turn.r + 4).toFixed(2) %>"></circle>
+                  <circle class="turns-mark" cx="<%= turn.x.toFixed(2) %>" cy="<%= turn.y.toFixed(2) %>" r="<%= turn.r.toFixed(2) %>"></circle>
+                </a>
+              <% }) %>
+            </svg>
+            <div class="turns-ticks" aria-hidden="true">
+              <% chart.ticks.forEach((tick) => { %><span style="left: <%= (tick.x / chart.width * 100).toFixed(2) %>%"><%= tick.label %></span><% }) %>
+            </div>
+          </div>
+          <ol class="turns-list">
+            <% chart.turns.forEach((turn) => { %>
+              <li id="turn-<%= turn.index + 1 %>" data-turn="<%= turn.index %>">
+                <p class="turns-meta"><time datetime="<%= turn.at.toISOString() %>"><%= turn.label %></time> · <span class="turns-kind turns-kind--<%= turn.kind %>"><%= turn_kinds[turn.kind] ?? turn.kind %></span></p>
+                <p><strong><%= turn.subject %></strong> <%= turn.value %> <span class="turns-outlets"><%= outlets_count(turn.outlets) %></span></p>
               </li>
             <% }) %>
           </ol>
+          <div class="turns-nav" hidden>
+            <button type="button" class="turns-step" data-step="-1"><%= turn_previous %></button>
+            <span class="turns-count" aria-live="polite" data-of="<%= turn_of('{i}', chart.turns.length) %>"></span>
+            <button type="button" class="turns-step" data-step="1"><%= turn_next %></button>
+          </div>
         </section>
       <% } %>
 
@@ -96,5 +113,7 @@
       <% } %>
     </article>
   </main>
+
+  <script src="/story.js" defer></script>
 
 <%- include('../partials/footer'); %>

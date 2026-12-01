@@ -13,9 +13,14 @@ columns it uses).
 - At the end of an article: the follow-up ("what happened next"), the article before it in the
   same story, a link to the story page, and up to three similar articles of other stories.
 - Updates nowly_core appends to an article (`updates`) are shown after its text with their time.
-- Story pages (`/pt/historia/<slug>`, `/en/story/<slug>`): what is known now, the timeline of
-  facts with the outlets behind each, what changed, where outlets disagree, who is involved and
-  who reported first. They are in the sitemap.
+- Story pages (`/pt/historia/<slug>`, `/en/story/<slug>`): what is known now, the timeline,
+  what changed, where outlets disagree, who is involved and who reported first. They are in the
+  sitemap.
+- The timeline (`src/utils/turningPoints.ts`, `public/story.js`) charts reports over time as bars
+  and up to 30 turning points as dots: facts nowly_core marked as significant developments, with
+  paraphrases of one development counted once. Only the dots are clickable, and the list below
+  shows exactly those turning points. On phones the list shows one at a time with Previous and
+  Next; without JavaScript the dots link to the list.
 
 Set `DATABASE_URL` in `.env` (see `.env.example`).
 
