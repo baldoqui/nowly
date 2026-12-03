@@ -3,6 +3,21 @@
   <main id="content" class="container">
     <% if (articles.length === 0) { %><p><%= no_articles %></p><% } %>
 
+    <% if (top.length > 0) { %>
+      <section class="day">
+        <h2 class="day-label"><%= top_now %></h2>
+        <% top.forEach((article) => { %>
+          <article class="story">
+            <p class="kicker">
+              <% if (categoryName(article)) { %><span class="kicker-category"><%= categoryName(article) %></span> · <% } %><%= time(article.publishedAt) %>
+            </p>
+            <h3 class="story-title"><a href="/<%= lang %>/<%= article.slug %>"><%= article.title %></a></h3>
+            <p class="story-lead"><%= article.lead %></p>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
+
     <% groups.forEach((group, groupIndex) => { %>
       <section class="day">
         <h2 class="day-label"><%= group.label %></h2>

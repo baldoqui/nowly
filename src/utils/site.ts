@@ -68,6 +68,53 @@ export function pagePath(lang: Lang, page: number) {
   return page === 1 ? `/${lang}/` : `/${lang}/page/${page}`;
 }
 
+export const TOP_COUNT = 8;
+const TOP_WINDOW_MS = 48 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+// How fast a score fades with age: score / (hours + 2) ^ DECAY.
+const DECAY = 1;
+
+// A story that keeps producing articles weighs more than an isolated one:
+// 1 article x1, 2 x1.25, 4 x1.5, 8 x1.75.
+export function storyBoost(storyArticles: number): number {
+  return 1 + 0.25 * Math.log2(Math.max(1, storyArticles));
+}
+
+export function decayedScore(score: number, ageHours: number): number {
+  return score / (ageHours + 2) ** DECAY;
+}
+
+// The most important recent news: the highest scores faded by age, among the
+// last 48 hours (relative to the newest article), one per story.
+export function topArticles(articles: Article[]): Article[] {
+  const newest = articles[0]?.publishedAt.getTime();
+  if (newest === undefined) return [];
+  const seen = new Set<string>();
+  const storySizes = new Map<string, number>();
+  for (const article of articles) {
+    if (article.storyId) storySizes.set(article.storyId, (storySizes.get(article.storyId) ?? 0) + 1);
+  }
+  const ranked = articles
+    .filter((article) => newest - article.publishedAt.getTime() <= TOP_WINDOW_MS && article.score > 0)
+    .map((article) => ({
+      article,
+      rank:
+        decayedScore(article.score, (newest - article.publishedAt.getTime()) / HOUR_MS) *
+        storyBoost(article.storyId ? storySizes.get(article.storyId) ?? 1 : 1),
+    }))
+    .sort((a, b) => b.rank - a.rank || b.article.publishedAt.getTime() - a.article.publishedAt.getTime());
+
+  return ranked
+    .filter(({ article }) => {
+      const key = article.storyId ?? article.id;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, TOP_COUNT)
+    .map(({ article }) => article);
+}
+
 export async function indexPage(lang: Lang, page = 1) {
   const articles = await listArticles(lang);
   const pageHelpers = helpers(lang);
@@ -80,6 +127,7 @@ export async function indexPage(lang: Lang, page = 1) {
     lang,
     i18n,
     articles,
+    top: page === 1 ? topArticles(articles) : [],
     page,
     totalPages,
     newerPath: page > 1 ? pagePath(lang, page - 1) : null,

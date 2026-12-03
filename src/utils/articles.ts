@@ -29,6 +29,9 @@ export interface Article {
   updates: { at: string; text: string }[] | null;
   // Ids of similar earlier articles of other stories.
   related: string[] | null;
+  // Sum of the domain ratings of the distinct outlets that reported the
+  // article's event; outlets without a rating count as zero.
+  score: number;
 }
 
 export interface LedgerFact {
@@ -90,7 +93,17 @@ export async function listArticles(lang: string): Promise<Article[]> {
         event_id AS "eventId",
         kind,
         previous_article_id AS "previousArticleId",
-        updates, related
+        updates, related,
+        COALESCE((
+          SELECT SUM(da.score)
+          FROM (
+            SELECT DISTINCT lower(regexp_replace(r.source, '^www\\.', '')) AS domain
+            FROM events e
+            JOIN reports r ON r.id = ANY(e.report_ids)
+            WHERE e.id = news_articles.event_id
+          ) o
+          JOIN domain_authority da ON da.domain = o.domain
+        ), 0)::float AS score
       FROM news_articles
       WHERE published_at IS NOT NULL
         AND locale = ANY($1)
