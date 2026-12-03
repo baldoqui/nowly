@@ -29,6 +29,10 @@ export interface Article {
   updates: { at: string; text: string }[] | null;
   // Ids of similar earlier articles of other stories.
   related: string[] | null;
+  // A photo of a report of the event whose credit names an outlet that allows
+  // reproduction (policy id in license); null when none was found. src is
+  // where the site serves its copy from, set when the site is generated.
+  image: { url: string; credit: string; caption: string | null; license: string; sourceUrl: string; src?: string } | null;
   // Sum of the domain ratings of the distinct outlets that reported the
   // article's event; outlets without a rating count as zero.
   score: number;
@@ -103,7 +107,12 @@ export async function listArticles(lang: string): Promise<Article[]> {
             WHERE e.id = news_articles.event_id
           ) o
           JOIN domain_authority da ON da.domain = o.domain
-        ), 0)::float AS score
+        ), 0)::float AS score,
+        image_url AS "imageUrl",
+        image_credit AS "imageCredit",
+        image_caption AS "imageCaption",
+        image_license AS "imageLicense",
+        image_source_url AS "imageSourceUrl"
       FROM news_articles
       WHERE published_at IS NOT NULL
         AND locale = ANY($1)
@@ -112,7 +121,13 @@ export async function listArticles(lang: string): Promise<Article[]> {
     [LOCALES[lang] ?? []],
   );
 
-  return rows;
+  return rows.map(({ imageUrl, imageCredit, imageCaption, imageLicense, imageSourceUrl, ...article }) => ({
+    ...article,
+    image:
+      imageUrl && imageCredit && imageLicense && imageSourceUrl
+        ? { url: imageUrl, credit: imageCredit, caption: imageCaption, license: imageLicense, sourceUrl: imageSourceUrl }
+        : null,
+  }));
 }
 
 export async function listStories(lang: string): Promise<Story[]> {

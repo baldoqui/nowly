@@ -4,6 +4,8 @@ import { fileURLToPath } from 'url';
 import * as fs from 'node:fs/promises';
 import { i18n } from '../src/utils/i18n.js';
 import { closeDatabase, listOldStorySlugs, listStories } from '../src/utils/articles.js';
+import { hostImages } from '../src/utils/images.js';
+import { r2FromEnv } from '../src/utils/r2.js';
 import { articlePage, indexPage, storyPage, storyPath, TIME_ZONES } from '../src/utils/site.js';
 import { storyDays } from '../src/utils/storyDays.js';
 
@@ -14,6 +16,7 @@ const SITE_URL = 'https://www.now-ly.com';
 const viewsPath = path.join(__dirname, '../../views/pages');
 const publicPath = path.join(__dirname, '../../public');
 const docsPath = path.join(__dirname, '../../docs');
+const imageCachePath = path.join(__dirname, '../../.cache/images');
 
 async function render(template: string, data: object, outputFile: string) {
   const html = await ejs.renderFile(path.join(viewsPath, `${template}.ejs`), data);
@@ -50,9 +53,12 @@ async function generateStaticPages() {
   await fs.cp(publicPath, docsPath, { recursive: true });
 
   const urls: string[] = [];
+  const imageStore = r2FromEnv();
 
   for (const lang of Object.keys(i18n) as (keyof typeof i18n)[]) {
     const page = await indexPage(lang);
+    const hostedImages = await hostImages(page.articles, imageCachePath, path.join(docsPath, 'img'), imageStore);
+    // The top section holds the same article objects, so it shows the same photos.
     await render('index', page, `${lang}/index.html`);
     urls.push(`/${lang}/`);
 
@@ -100,7 +106,7 @@ async function generateStaticPages() {
       }
     }
 
-    console.log(`Generated ${page.articles.length} articles, ${stories.length} stories and ${oldSlugs.length} story redirects for ${lang}`);
+    console.log(`Generated ${page.articles.length} articles (${hostedImages} with a photo), ${stories.length} stories and ${oldSlugs.length} story redirects for ${lang}`);
   }
 
   await fs.writeFile(

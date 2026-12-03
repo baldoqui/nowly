@@ -14,6 +14,14 @@
       <% } %>
       <h1 class="article-title"><%= article.title %></h1>
       <p class="article-meta"><%= dateTime(article.publishedAt) %><% if (sourcesCount(article)) { %> · <%= sourcesCount(article) %><% } %></p>
+      <% if (article.image && article.image.src) { %>
+        <figure class="article-photo">
+          <img src="<%= article.image.src %>" alt="<%= article.image.caption ?? '' %>" loading="lazy">
+          <figcaption>
+            <% if (article.image.caption) { %><%= article.image.caption %> <% } %><span class="photo-credit"><%= photo_credit(article.image.credit) %> · <a href="<%= article.image.sourceUrl %>" rel="noopener" target="_blank"><%= photo_source %></a></span>
+          </figcaption>
+        </figure>
+      <% } %>
       <p class="article-lead"><%= article.lead %></p>
       <% const text = [...paragraphs(article.body), ...paragraphs(article.background)]; %>
       <% text.forEach((paragraph, index) => { %>
