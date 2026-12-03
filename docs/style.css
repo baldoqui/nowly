@@ -712,3 +712,31 @@ a.day-bar:hover .day-bar-fill,
   color: var(--fg);
   font-weight: 600;
 }
+
+.article-photo {
+  margin: 0 0 1.5rem;
+}
+
+.article-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.article-photo figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.article-photo .photo-credit {
+  color: var(--muted-strong);
+}
+
+.article-photo .photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
