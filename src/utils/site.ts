@@ -8,6 +8,18 @@ const LOCALES: Record<Lang, string> = { en: 'en-US', pt: 'pt-BR' };
 // Times are shown in São Paulo time for Portuguese readers and in UTC otherwise.
 export const TIME_ZONES: Record<Lang, string> = { en: 'UTC', pt: 'America/Sao_Paulo' };
 
+const escapeHtml = (text: string) =>
+  text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+// Article paragraphs link outlets to their reports as Markdown, "[Terra](https://...)";
+// the text is escaped first, so the links are the only HTML that comes out.
+export function linkedText(text: string): string {
+  return escapeHtml(text).replace(
+    /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+    '<a href="$2" rel="noopener" target="_blank">$1</a>',
+  );
+}
+
 export interface DayGroup {
   label: string;
   articles: Article[];
@@ -41,6 +53,7 @@ export function helpers(lang: Lang) {
     categoryName: (article: Article) => (article.category ? strings.categories[article.category] ?? article.category : null),
     sourcesCount: (article: Article) => (article.sources && article.sources.length > 0 ? strings.sources_count(article.sources.length) : null),
     paragraphs: (text: string) => text.split(/\n+/).map((p) => p.trim()).filter(Boolean),
+    linkedText,
     dateTime: (date: Date) => `${dayLabel(date)}, ${time(date)}`,
   };
 }

@@ -18,11 +18,11 @@
       <h2 class="day-article-title"><a href="/<%= lang %>/<%= item.slug %>"><%= item.title %></a></h2>
       <p class="article-meta"><%= dateTime(item.publishedAt) %><% if (sourcesCount(item)) { %> · <%= sourcesCount(item) %><% } %></p>
       <p class="article-lead"><%= item.lead %></p>
-      <% paragraphs(item.body).forEach((paragraph) => { %><p><%= paragraph %></p><% }) %>
+      <% paragraphs(item.body).forEach((paragraph) => { %><p><%- linkedText(paragraph) %></p><% }) %>
       <% (item.updates || []).filter((update) => onDay(update.at, item.publishedAt)).forEach((update) => { %>
         <section class="update">
           <p class="update-time"><%= updated_at(time(new Date(update.at))) %></p>
-          <p><%= update.text %></p>
+          <p><%- linkedText(update.text) %></p>
         </section>
       <% }) %>
       <% if (item.sources && item.sources.length > 0) { %>
@@ -56,7 +56,7 @@
         <% day.updates.forEach((update) => { %>
           <section class="update">
             <p class="update-time"><%= updated_at(time(update.at)) %> · <a href="/<%= lang %>/<%= update.article.slug %>"><%= update.article.title %></a></p>
-            <p><%= update.text %></p>
+            <p><%- linkedText(update.text) %></p>
           </section>
         <% }) %>
       </section>

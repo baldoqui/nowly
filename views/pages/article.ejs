@@ -25,14 +25,14 @@
       <p class="article-lead"><%= article.lead %></p>
       <% const text = [...paragraphs(article.body), ...paragraphs(article.background)]; %>
       <% text.forEach((paragraph, index) => { %>
-        <p><%= paragraph %></p>
+        <p><%- linkedText(paragraph) %></p>
         <% if (index === Math.min(1, text.length - 1)) { %><%- include('../partials/ad-in-article'); %><% } %>
       <% }) %>
 
       <% (article.updates || []).forEach((update) => { %>
         <section class="update">
           <p class="update-time"><%= updated_at(dateTime(new Date(update.at))) %></p>
-          <p><%= update.text %></p>
+          <p><%- linkedText(update.text) %></p>
         </section>
       <% }) %>
 
