@@ -264,6 +264,13 @@ a:hover {
   color: var(--text);
 }
 
+/* Outlets cited in the text link to their reports. */
+:is(.article, .day-article, .update) p > a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 2px;
+}
+
 .article .kicker {
   font-size: 12px;
 }
