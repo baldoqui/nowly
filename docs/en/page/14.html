@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nowly - News aggregator</title>
+  <meta name="description" content="nowly is a news aggregator: we gather the news from many outlets, tell you what is happening and point you to the sites where you can read more. Available in English and Portuguese.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    // Apply the saved or preferred theme before the page paints.
+    document.documentElement.dataset.theme =
+      localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1432199186754194"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="/en/" class="logo" aria-label="nowly">
+        <svg class="logo-mark" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V22a14 14 0 0 1 28 0v6" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle class="logo-dot" cx="38" cy="40" r="5"/></svg>
+        <span class="logo-word">nowly</span>
+      </a>
+      <nav class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="/en/" lang="en" aria-current="page">EN</a>
+          <a href="/pt/" lang="pt" >PT</a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme"
+          data-label-dark="Switch to dark theme" data-label-light="Switch to light theme"></button>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="content" class="container">
+    
+
+    
+
+    
+      <section class="day">
+        <h2 class="day-label">Wednesday, December 2, 2026</h2>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 11:45 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/brookings-study-projects-first-u-s-population-decline-in-census-history-citing-i">Brookings study projects first U.S. population decline in census history, citing immigration crackdown</a></h3>
+            <p class="story-lead">The U.S. population is likely to fall in 2026, according to a Brookings Institution study released Tuesday. It would be the first decline since census data collection began in 1790. The study names President Trump&#39;s crackdown on foreign immigrants as the main cause.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                4 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Science</span> · 11:30 UTC · Texas
+            </p>
+            <h3 class="story-title"><a href="/en/colossal-biosciences-announces-birth-of-two-more-engineered-dire-wolf-cubs">Colossal Biosciences announces birth of two more engineered dire wolf cubs</a></h3>
+            <p class="story-lead">Colossal Biosciences has announced the birth of two more dire wolf cubs, Baer and Ghost, as part of its de-extinction project. Domestic dog surrogates delivered the cubs in the fall, and they came from a different donor cell line than the three wolves the company engineered earlier, according to TIME.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                1 source
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Health</span> · 08:45 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/us-loses-measles-elimination-status-as-washington-records-58-cases">US loses measles elimination status as Washington records 58 cases</a></h3>
+            <p class="story-lead">The United States has lost its measles elimination status because the virus has been transmitted continuously in the country for more than 12 months. According to the Pan American Health Organization (PAHO), the US joins Mexico and Bolivia in losing the status. Washington state has recorded 58 measles cases, and state health officials are urging people to get vaccinated to protect infants, pregnant women and people with weakened immune systems.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                3 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Sports</span> · 08:45 UTC · Chicago
+            </p>
+            <h3 class="story-title"><a href="/en/union-says-owners-planned-mlb-lockout-for-years-as-league-argues-for-salary-cap">Union says owners planned MLB lockout for years as league argues for salary cap</a></h3>
+            <p class="story-lead">The Major League Baseball Players Association accused team owners of planning the lockout for years, after the league shut out its players early Wednesday in baseball&#39;s 10th work stoppage. Commissioner Rob Manfred told fans the lockout is the &#34;best opportunity to resolve our differences during the offseason.&#34;</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                4 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Culture</span> · 08:45 UTC · Texas
+            </p>
+            <h3 class="story-title"><a href="/en/ella-langley-s-choosin-texas-tops-apple-music-s-2026-global-chart-olivia-dean-le">Ella Langley&#39;s &#34;Choosin&#39; Texas&#34; tops Apple Music&#39;s 2026 global chart, Olivia Dean leads in Australia</a></h3>
+            <p class="story-lead">Ella Langley&#39;s &#34;Choosin&#39; Texas&#34; was the most-streamed song of 2026 on Apple Music worldwide, according to year-end rankings the platform released on November 30 together with the launch of Replay &#39;26. Olivia Dean&#39;s &#34;Man I Need&#34; came second globally and was the most-streamed song in Australia.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                5 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 07:30 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/nvidia-s-huang-acknowledged-under-oath-that-chips-were-diverted-to-china-democra">Nvidia&#39;s Huang acknowledged under oath that chips were diverted to China, Democrat says; White House says Lutnick will testify</a></h3>
+            <p class="story-lead">Nvidia CEO Jensen Huang acknowledged under oath that some of the company&#39;s chips had been diverted to China, Representative Gregory Meeks said on Tuesday. Meeks said the admission reverses Huang&#39;s earlier denials. He also said the White House had sent Huang&#39;s lawyers a letter before the closed-door House interview telling him to &#34;testify responsibly.&#34; Late Tuesday, the White House said Commerce Secretary Howard Lutnick would testify before the Senate Banking Committee after its Republican chairman threatened to subpoena him.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                5 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Culture</span> · 05:45 UTC · Virginia
+            </p>
+            <h3 class="story-title"><a href="/en/drake-white-says-fear-of-another-stroke-stays-with-him-seven-years-after-near-fa">Drake White says fear of another stroke stays with him seven years after near-fatal hemorrhage</a></h3>
+            <p class="story-lead">Country singer Drake White, 43, says he still has to manage the fear of having another stroke, seven years after a brain hemorrhage on stage nearly killed him. He spoke about the stroke&#39;s lasting effects at the third annual Benefit For The Brain event in Nashville.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                3 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 05:45 UTC · Boston
+            </p>
+            <h3 class="story-title"><a href="/en/rep-ayanna-pressley-released-from-hospital-after-treatment-for-acute-severe-hype">Rep. Ayanna Pressley released from hospital after treatment for acute severe hypertension</a></h3>
+            <p class="story-lead">Democratic Representative Ayanna Pressley of Massachusetts was released from a Washington hospital early Wednesday, her spokesperson said. She had been taken there by ambulance on Tuesday evening after suffering what the spokesperson called &#34;debilitating head pain&#34; during a series of House votes at the U.S. Capitol, and was treated for an episode of acute severe hypertension.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                3 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 04:15 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/republican-chairmen-accuse-nvidia-s-huang-of-willful-blindness-after-he-denies-b">Republican chairmen accuse Nvidia&#39;s Huang of &#34;willful blindness&#34; after he denies breaking laws on China chip exports</a></h3>
+            <p class="story-lead">Nvidia CEO Jensen Huang told House investigators that neither he nor his company broke any laws and that advanced chips reached China through companies that diverted them without Nvidia&#39;s knowledge. Top lawmakers rejected that account after the closed-door session ended on Tuesday. House Foreign Affairs Committee Chairman Brian Mast said the testimony showed &#34;willful blindness&#34; to the national security risks of Nvidia&#39;s chips.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                4 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 03:45 UTC · Kentucky
+            </p>
+            <h3 class="story-title"><a href="/en/house-passes-bill-letting-epstein-survivors-sue-the-justice-department-over-file">House passes bill letting Epstein survivors sue the Justice Department over files</a></h3>
+            <p class="story-lead">The U.S. House of Representatives on Tuesday passed a bill by a vote of 419-4. The bill would let survivors of Jeffrey Epstein&#39;s abuse, state attorneys and members of Congress sue the Department of Justice for allegedly withholding or mishandling documents about the convicted sex offender, NPR reported.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                3 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 03:45 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/white-house-says-lutnick-will-testify-on-nvidia-after-senate-chairman-threatens">White House says Lutnick will testify on Nvidia after Senate chairman threatens subpoena</a></h3>
+            <p class="story-lead">The White House said on Tuesday that Commerce Secretary Howard Lutnick will testify before the Senate Banking Committee about Nvidia and export controls on advanced AI chips to China. The statement came after the committee&#39;s Republican chairman, Tim Scott, said Lutnick had backed out of testifying and threatened to compel his appearance.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                2 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 02:00 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/orange-county-drops-john-wayne-s-name-from-airport-future-of-bronze-statue-left">Orange County drops John Wayne&#39;s name from airport; future of bronze statue left open</a></h3>
+            <p class="story-lead">Orange County&#39;s Board of Supervisors has voted 3-2 to restore the name Orange County Airport, reversing its June 1979 decision to honor John Wayne. According to Reuters, the board did not discuss what will happen to the 9-foot bronze statue of the actor near the baggage claim area.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                1 source
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 01:45 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/army-delays-resumption-of-helicopter-flights-near-reagan-national-airport">Army delays resumption of helicopter flights near Reagan National Airport</a></h3>
+            <p class="story-lead">The U.S. Army has delayed its planned December restart of helicopter flights near Ronald Reagan Washington National Airport (DCA). The move follows concerns from lawmakers and federal safety officials about flights in the airspace where an Army Black Hawk collided with an American Airlines flight in January 2025, killing 67 people. The flights are on hold until further coordination with the Federal Aviation Administration.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                1 source
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Sports</span> · 01:45 UTC · Chicago
+            </p>
+            <h3 class="story-title"><a href="/en/mlb-locks-out-players-in-salary-cap-fight-that-threatens-2027-season">MLB locks out players in salary cap fight that threatens 2027 season</a></h3>
+            <p class="story-lead">Major League Baseball locked out its players after its collective bargaining agreement expired at 11:59 p.m. EST Tuesday, starting the sport&#39;s 10th work stoppage. Owners want a salary cap and the union has vowed to fight it. The dispute threatens opening day on March 24 and possibly the entire 2027 season.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                4 sources
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">World</span> · 01:45 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/israeli-army-forms-new-force-and-government-funds-church-repairs-after-west-bank">Israeli army forms new force and government funds church repairs after West Bank attacks</a></h3>
+            <p class="story-lead">The Israel Defense Forces have formed a new force after attacks on several Christian sites in the occupied West Bank, and the Israeli government has set aside significant funds to restore the damaged churches, according to PJ Media. President Isaac Herzog said on Tuesday evening that law enforcement agencies were working urgently to arrest the perpetrators.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                1 source
+              </p>
+            
+          </article>
+        
+          <article class="story">
+            <p class="kicker">
+              <span class="kicker-category">Politics</span> · 01:30 UTC
+            </p>
+            <h3 class="story-title"><a href="/en/house-passes-sweeping-permitting-overhaul-sending-bill-to-trump">House passes sweeping permitting overhaul, sending bill to Trump</a></h3>
+            <p class="story-lead">The U.S. House of Representatives on Tuesday voted 249 to 176 to pass the Bipartisan American Affordability and Jobs Act. The bill overhauls federal permitting for energy and infrastructure projects. Supporters say it will strengthen the power grid and lower electricity prices. Critics call it the largest rollback of environmental protections in modern history. The vote sends the bill to President Donald Trump, who has said he will sign it.</p>
+            
+              <p class="story-sources">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                4 sources
+              </p>
+            
+          </article>
+        
+      </section>
+    
+
+    
+      <nav class="pagination" aria-label="Page 14 of 21">
+        <a href="/en/page/13" rel="prev">← Newer</a>
+        <span class="pagination-status">Page 14 of 21</span>
+        <a href="/en/page/15" rel="next">Older →</a>
+      </nav>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>nowly is a news aggregator.</p>
+      <nav class="footer-nav">
+        <a href="/en/about">About</a>
+        <a href="/en/privacy">Privacy Policy</a>
+        <a href="/en/contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+</body>
+</html>
+
