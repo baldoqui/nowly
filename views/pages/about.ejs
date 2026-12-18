@@ -4,6 +4,12 @@
     <h2><%= about_title %></h2>
     <p><%= about_p1 %></p>
     <p><%= about_p2 %></p>
+    <% about_sections.forEach(function (section) { %>
+    <h3><%= section.heading %></h3>
+    <% section.paragraphs.forEach(function (paragraph) { %>
+    <p><%= paragraph %></p>
+    <% }); %>
+    <% }); %>
   </main>
 
 <%- include('../partials/footer'); %>

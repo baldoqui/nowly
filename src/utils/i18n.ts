@@ -1,12 +1,12 @@
 export const i18n = {
   en: {
-    title: 'nowly - Short news written by AI',
-    description: 'Short news articles written by AI, with links to sources. Available in English and Portuguese.',
+    title: 'nowly - News aggregator',
+    description: 'nowly is a news aggregator: we gather the news from many outlets, tell you what is happening and point you to the sites where you can read more. Available in English and Portuguese.',
     error: 'Failed to load content.',
     h1: 'NOWLY',
     theme_alt: 'Toggle theme',
     play_alt: 'Play',
-    footer_description: 'Short news, with sources.',
+    footer_description: 'nowly is a news aggregator.',
     disclaimer: 'These articles are written by AI and may contain mistakes.',
     no_articles: 'No articles yet.',
     top_now: 'Most important right now',
@@ -44,9 +44,39 @@ export const i18n = {
     about: 'About',
     privacy: 'Privacy Policy',
     contact: 'Contact',
-    about_title: 'About nowly',
-    about_p1: 'nowly publishes short news articles written by AI. Each article links to sources where you can read more.',
-    about_p2: 'Articles are generated automatically and may contain mistakes.',
+    about_title: 'About nowly: a news aggregator',
+    about_p1: 'nowly is a news aggregator. We gather the news from many outlets, tell you what is happening in a short summary and point you to the sites where you can read more.',
+    about_p2: 'We use computer techniques to aggregate the news and to generate the summaries automatically, so the day\'s news is organized for you as it happens.',
+    about_sections: [
+      {
+        heading: 'What nowly is',
+        paragraphs: [
+          'Following the news usually means piecing one story together from dozens of outlets that repeat each other. nowly does that first reading for you: it brings together the coverage of the same event from many outlets and gives you a short summary with links to the sites where the full reporting is, so you can go straight to it.',
+        ],
+      },
+      {
+        heading: 'Why nowly',
+        paragraphs: [
+          'One place for what matters: instead of opening many sites, you see what is happening in a few lines and choose what to read in depth.',
+          'Stories, not isolated headlines: each story keeps its history, with a timeline by day, what came before and what happened next.',
+          'Always with sources: every summary points to the outlets behind it, so you can check it and keep reading where you prefer.',
+          'Two editions: news in English and in Portuguese.',
+        ],
+      },
+      {
+        heading: 'Our approach',
+        paragraphs: [
+          'The way nowly selects and organizes the news is our own work and is built around one idea: a summary should take you to the original reporting, never replace it. That is why we give priority to reputable outlets and to those anyone can read, and why we show photos only when their publisher allows it, always with credit.',
+        ],
+      },
+      {
+        heading: 'Limits and corrections',
+        paragraphs: [
+          'Automatic summaries can contain mistakes. For anything that matters to you, open the sources: nowly is a guide to what outlets reported, not a replacement for them.',
+          'If you find an error, please tell us through the contact page, with the link to the article.',
+        ],
+      },
+    ] as { heading: string; paragraphs: string[] }[],
     contact_title: 'Contact Us',
     contact_p1: 'If you have any questions, feedback, or inquiries, please feel free to reach out.',
     contact_p2: 'You can contact us via email:',
@@ -60,13 +90,13 @@ export const i18n = {
     privacy_p4: 'We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.',
   },
   pt: {
-    title: 'nowly - Notícias curtas escritas por IA',
-    description: 'Notícias curtas escritas por IA, com links para as fontes. Disponível em português e inglês.',
+    title: 'nowly - Agregador de notícias',
+    description: 'O nowly é um agregador de notícias: reunimos as notícias de vários veículos, contamos o que está acontecendo e indicamos os sites onde você pode ler mais. Disponível em português e inglês.',
     error: 'Erro ao carregar conteúdo.',
     h1: 'NOWLY',
     theme_alt: 'Alternar tema',
     play_alt: 'Tocar',
-    footer_description: 'Notícias curtas, com fontes.',
+    footer_description: 'O nowly é um agregador de notícias.',
     disclaimer: 'Estas notícias são escritas por IA e podem conter erros.',
     no_articles: 'Ainda não há notícias.',
     top_now: 'Mais importantes agora',
@@ -104,9 +134,39 @@ export const i18n = {
     about: 'Sobre',
     privacy: 'Política de Privacidade',
     contact: 'Contato',
-    about_title: 'Sobre o nowly',
-    about_p1: 'O nowly publica notícias curtas escritas por IA. Cada notícia tem links para fontes onde você pode ler mais.',
-    about_p2: 'As notícias são geradas automaticamente e podem conter erros.',
+    about_title: 'Sobre o nowly: um agregador de notícias',
+    about_p1: 'O nowly é um agregador de notícias. Reunimos as notícias de vários veículos, contamos o que está acontecendo em um resumo curto e indicamos os sites onde você pode ler mais.',
+    about_p2: 'Usamos técnicas de computação para agregar as notícias e gerar os resumos automaticamente, e assim o noticiário do dia fica organizado para você enquanto acontece.',
+    about_sections: [
+      {
+        heading: 'O que é o nowly',
+        paragraphs: [
+          'Acompanhar o noticiário costuma significar montar uma história a partir de dezenas de veículos que repetem uns aos outros. O nowly faz essa primeira leitura por você: reúne a cobertura do mesmo acontecimento em vários veículos e entrega um resumo curto com links para os sites onde está a reportagem completa, para você ir direto a ela.',
+        ],
+      },
+      {
+        heading: 'Por que o nowly',
+        paragraphs: [
+          'Um só lugar para o que importa: em vez de abrir vários sites, você vê o que está acontecendo em poucas linhas e escolhe o que ler com profundidade.',
+          'Histórias, não manchetes soltas: cada história guarda o seu histórico, com linha do tempo por dia, o que veio antes e o que aconteceu depois.',
+          'Sempre com fontes: cada resumo indica os veículos por trás dele, para você conferir e continuar a leitura onde preferir.',
+          'Duas edições: notícias em português e em inglês.',
+        ],
+      },
+      {
+        heading: 'Nossa abordagem',
+        paragraphs: [
+          'O jeito como o nowly seleciona e organiza as notícias é um trabalho nosso e parte de uma ideia: o resumo deve levar você até a reportagem original, nunca substituí-la. Por isso damos prioridade a veículos de boa reputação e de leitura aberta, e só mostramos fotos quando quem as publicou permite, sempre com crédito.',
+        ],
+      },
+      {
+        heading: 'Limites e correções',
+        paragraphs: [
+          'Resumos automáticos podem conter erros. Para tudo o que for importante para você, abra as fontes: o nowly é um guia do que os veículos publicaram, não um substituto deles.',
+          'Se encontrar um erro, avise pela página de contato, com o link da notícia.',
+        ],
+      },
+    ] as { heading: string; paragraphs: string[] }[],
     contact_title: 'Contato',
     contact_p1: 'Se você tiver alguma dúvida, feedback ou pergunta, sinta-se à vontade para entrar em contato.',
     contact_p2: 'Você pode nos contatar por e-mail:',
